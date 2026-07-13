@@ -1,0 +1,11 @@
+{
+  "name": "lmstudio-mcp",
+  "version": "1.0.0",
+  "description": "MCP server that lets Claude Code delegate easy tasks to local models in LM Studio",
+  "type": "module",
+  "main": "index.js",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "zod": "^3.24.0"
+  }
+}
