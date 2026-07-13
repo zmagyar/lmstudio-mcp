@@ -1,0 +1,10 @@
+{
+  "//": "Merge the 'permissions' block into ~/.claude/settings.json (user scope, all projects).",
+  "//2": "This pre-approves the lmstudio tools so delegation runs without permission prompts.",
+  "permissions": {
+    "allow": [
+      "mcp__lmstudio__ask_local_model",
+      "mcp__lmstudio__list_local_models"
+    ]
+  }
+}

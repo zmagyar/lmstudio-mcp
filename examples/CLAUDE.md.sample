@@ -1,0 +1,11 @@
+# Delegating to local models
+
+An `lmstudio` MCP server exposes local models running in LM Studio (`ask_local_model`, `list_local_models`). Delegate small, mechanical subtasks to it instead of doing them yourself, whenever the result is easy to verify:
+
+- Summarizing logs, diffs, or long command output
+- Drafting boilerplate, test fixtures, or repetitive code stubs
+- Reformatting, rewording, or simple text/data transforms
+
+Keep the prompt self-contained and pass only the needed excerpt (local models have small context windows). Review the output before using it. Do NOT delegate anything requiring cross-file context, deep reasoning, or where a subtle error would be costly.
+
+If LM Studio isn't running (connection errors), just do the task yourself — don't retry or make a fuss.
