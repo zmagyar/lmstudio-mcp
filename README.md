@@ -7,14 +7,14 @@ An [MCP](https://modelcontextprotocol.io/) server that lets Claude Code delegate
 | Tool | Purpose |
 |------|---------|
 | `ask_local_model` | Send a self-contained prompt to a local model. Optional `model`, `system`, `temperature`, `max_tokens`. |
-| `list_local_models` | List models currently available in LM Studio. |
+| `list_local_models` | List the chat models installed in LM Studio, with load state and context size. |
 
 The `ask_local_model` tool description tells Claude *when* to delegate (mechanical, low-stakes tasks with small context) so delegation happens automatically once the server is installed.
 
 ## Requirements
 
-- Node.js 18+
-- LM Studio running with its local server enabled (default `http://localhost:1234`) and at least one chat model loaded
+- Node.js 20.3+
+- LM Studio running with its local server enabled (default `http://localhost:1234`) and at least one chat model installed
 
 ## Setup
 
@@ -35,10 +35,15 @@ Set via environment variables (e.g. in the server's entry in `~/.claude.json`):
 
 | Variable | Default | Purpose |
 |----------|---------|---------|
-| `LMSTUDIO_BASE_URL` | `http://localhost:1234/v1` | LM Studio API endpoint |
-| `LMSTUDIO_DEFAULT_MODEL` | `openai/gpt-oss-120b` | Model used when Claude doesn't specify one |
+| `LMSTUDIO_BASE_URL` | `http://localhost:1234/v1` | LM Studio's OpenAI-compatible endpoint. Model listing uses the native API on the same host. |
+| `LMSTUDIO_DEFAULT_MODEL` | *(unset)* | Model used when Claude doesn't name one. Unset, LM Studio answers with whichever model is loaded. |
+| `LMSTUDIO_TIMEOUT_MS` | `300000` | How long to wait for an answer, including loading a model on first use. |
 
-Set `LMSTUDIO_DEFAULT_MODEL` to a model you actually have loaded — run `lms ls` or check the LM Studio UI.
+Leaving `LMSTUDIO_DEFAULT_MODEL` unset is simplest if you keep one model loaded. Set it (to an id from `lms ls`) if you want LM Studio to load that model on demand when nothing is loaded; this needs LM Studio's just-in-time model loading to be enabled in its developer settings.
+
+### Context length
+
+When LM Studio loads a model on demand, it uses its default context length (8,192 tokens in current versions), not the model's maximum. Prompts larger than that fail with a context-size error. `list_local_models` shows each loaded model's context; to raise it, set a default context length for the model in LM Studio's model settings, or load it yourself with `lms load <model> --context-length 32768`.
 
 ## Making delegation automatic
 

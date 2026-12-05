@@ -6,6 +6,10 @@ An `lmstudio` MCP server exposes local models running in LM Studio (`ask_local_m
 - Drafting boilerplate, test fixtures, or repetitive code stubs
 - Reformatting, rewording, or simple text/data transforms
 
+Unless a model is named, the server uses `LMSTUDIO_DEFAULT_MODEL` or LM Studio's loaded model. If you have models suited to particular work, say which here, for example:
+
+- For code generation, use `model: "<your-coder-model>"`.
+
 Keep the prompt self-contained and pass only the needed excerpt (local models have small context windows). Review the output before using it. Do NOT delegate anything requiring cross-file context, deep reasoning, or where a subtle error would be costly.
 
 If LM Studio isn't running (connection errors), just do the task yourself — don't retry or make a fuss.
